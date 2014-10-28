@@ -1,5 +1,8 @@
 Installation via vagrant up
 
+
+!!! Le vagrant vas modifier le fichier wsgi.py de geonode, regarder pour une autre méthode (ou placer dans un autre dossier) !!!
+
 Ce connecter au serveur grâce a vagrant ssh
 
 Tester l'adresse localhost:1780
