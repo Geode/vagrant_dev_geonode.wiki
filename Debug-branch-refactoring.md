@@ -19,11 +19,30 @@ Ce déplacer dans /var/www/geonode
 
 Crée une nouvelle branch de test. (git checkout -b 'branch_name')
 
-(Crée un super user)
+Crée un super user python manage.py createsuperuser
+
+-----------------------------------------------------
+
+### Version 1 : (ne fonctionne pas correctement)
 
 Démarrer le serveur grâce au : paver start
 
-Ceci démarre geoserver suivit de geonode.
+(le site devrais être accessible sur localhost:1780) 
+
+
+### Version 2 : 
+
+Démarre geoserver : paver start_geoserver
+
+Démarrer geonode : python manage.py runserver 0.0.0.0:8000
+
+Le site est accessible sur localhost:1708
+
+-----------------------------------------------------
+
+Ceci démarré geoserver suivit de geonode.
 
 CTRL+C pour stopper le serveur + paver stop
 
+Pour modifier le code en directe démarrer un autre terminal en utilisant la méthode plus haut.
+(Ce remettre en venv également sur ce nouveau terminal)
