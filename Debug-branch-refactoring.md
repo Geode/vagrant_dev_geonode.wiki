@@ -1,13 +1,8 @@
 Installation via vagrant up
 
-
-!!! Le vagrant vas modifier le fichier wsgi.py de geonode, regarder pour une autre méthode (ou placer dans un autre dossier) !!!
-
 Ce connecter au serveur grâce a vagrant ssh
 
-Tester l'adresse localhost:1780
-
-Si le site répond, désactiver apache2 et tomcat7. (sudo service apache2 stop  /  sudo service tomcat7 stop)
+Désactiver apache2 et tomcat7. (sudo service apache2 stop  /  sudo service tomcat7 stop)
 
 Passer en venv.
 
@@ -18,28 +13,25 @@ Passer en venv.
      export PIP_DOWNLOAD_CACHE=$HOME/.pip-downloads
      workon geonode
 
-Ce déplacer dans /var/www/geonode
+Ce déplacer dans /var/www/
 
-Crée une nouvelle branch de test. (git checkout -b 'branch_name')
+Supprimer le dossier geonode et cloner le fork geode/geonode
 
-Crée un super user python manage.py createsuperuser
+```
+cd geonode
+paver setup (va télécharger le geoserver)
+paver start (test des serveurs + créeation db)
+python manage.py createsuperuser
+paver stop
+```
 
 -----------------------------------------------------
-
-### Version 1 : (ne fonctionne pas correctement)
-
-Démarrer le serveur grâce au : paver start
-
-(le site devrais être accessible sur localhost:1780) 
-
-
-### Version 2 : 
 
 Démarre geoserver : paver start_geoserver
 
 Démarrer geonode : python manage.py runserver 0.0.0.0:8000
 
-Le site est accessible sur localhost:1708
+Le site est accessible sur localhost:8000
 
 -----------------------------------------------------
 
